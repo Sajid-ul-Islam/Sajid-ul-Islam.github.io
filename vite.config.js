@@ -49,8 +49,6 @@ export default defineConfig({
       input: {
         main: 'index.html',
         themeLamplight: 'theme-lamplight.html',
-        themeTactical: 'theme-tactical.html',
-        themeIronforge: 'theme-ironforge.html',
         themeSketchbook: 'theme-sketchbook.html',
         resume: 'resume.html'
       },

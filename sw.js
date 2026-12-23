@@ -13,8 +13,6 @@ const STATIC_ASSETS = [
     '/index.html',
     '/theme-lamplight.html',
     '/theme-sketchbook.html',
-    '/theme-tactical.html',
-    '/theme-ironforge.html',
     '/resume.html',
     '/manifest.json',
     '/img/profile.jpg',

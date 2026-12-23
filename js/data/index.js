@@ -7,16 +7,16 @@
 // ===== PROFILE INFO =====
 export const PROFILE_INFO = {
   name: 'Sajid Islam',
-  role: 'Co-Founder at CybrCraft & Forward Deployed Engineer',
+  role: 'Data & Business Intelligence (BI) Analyst',
   heroText:
-    'Co-Founder at CybrCraft. Turning ambiguous requirements into shipped software: modern web architectures, cloud infrastructure, AI solutions, and automated business workflows.',
+    'Data and Business Intelligence Analyst combining e-commerce operations, marketplace performance, reporting, data analysis, and workflow automation. Turning sales, fulfilment, and CRM data into clear analysis and automated reporting.',
   photo: 'img/profile.jpg',
   email: 'sajid.islam.chowdhury@gmail.com',
-  whatsapp: '+880 182 452 6054',
+  whatsapp: '+880 1824-526054',
   telegram: 'https://t.me/+8801824526054',
   github: 'https://github.com/Sajid-ul-Islam',
   linkedin: 'https://www.linkedin.com/in/sajidislamchowdhury/',
-  huggingface: 'https://huggingface.co/Sajid-ul-Islam',
+  huggingface: 'https://huggingface.co/spaces/Sajid-ul-Islam/',
   kaggle: 'https://www.kaggle.com/saajiidi',
 };
 
@@ -55,137 +55,79 @@ export const EDUCATION = [
 // ===== EXPERIENCES =====
 export const EXPERIENCES = [
   {
-    id: 'cybrcraft',
-    title: 'Co-Founder',
-    company: 'CybrCraft',
-    url: 'https://cybrcraft.com/',
-    location: 'Dhaka, BD / Remote',
-    startDate: '2026',
-    current: true,
-    description:
-      'Co-founded CybrCraft to deliver high-performance web applications, cloud infrastructure, AI-powered automation, and digital craftsmanship for high-growth businesses.',
-    highlights: [
-      'Co-founded digital engineering and technology agency specializing in modern web, AI, and scalable cloud solutions',
-      'Architecting resilient web platforms, bespoke client digital experiences, and automated business workflows',
-      'Directing product roadmap, engineering standards, technical client delivery, and strategic growth',
-    ],
-    technologies: [
-      'Web Engineering',
-      'Cloud & DevOps',
-      'AI Solutions',
-      'System Architecture',
-      'Product Strategy',
-    ],
-  },
-  {
     id: 'deencommerce',
-    title: 'Business Analyst & Product Engineer',
-    company: 'Deen Commerce',
-    location: 'Mirpur, Dhaka',
-    startDate: 'June 2025',
+    title: 'Business Analyst',
+    company: 'DEEN Commerce',
+    location: 'Dhaka, Bangladesh',
+    startDate: 'Jan 2025',
     current: true,
     description:
-      'Leading product engineering, cross-platform mobile apps, and business analytics. Architected the DEEN Mobile App, lightweight DEEN Mobile App Lite, and DEEN BI Intel & Ops Automation suite.',
+      'Develop sales and business analysis dashboards alongside day-to-day sales and order-dispatch reporting systems supporting 1,000+ regular monthly orders and 1,500–2,000 monthly orders during campaigns.',
     highlights: [
-      'Architected & shipped DEEN Mobile App (https://github.com/Sajid-ul-Islam/Cross_Ecom_Apps) — full-stack cross-platform e-commerce app with catalog, cart, checkout, and push notifications',
-      'Built DEEN Mobile App Lite (https://github.com/Sajid-ul-Islam/deen-cap-app) using Capacitor for instant loading and minimal resource consumption',
-      'Engineered DEEN BI Intel & Ops Automation — weekly executive KPI dashboards and automated exception reporting pipelines that slashed reporting overhead by 40%',
-      'CRM Improvisation & Retention Strategy — lifted repeat purchases by +15% through data-driven re-engagement campaigns',
+      'Develop sales and business analysis dashboards alongside daily sales and order-dispatch reporting systems supporting 1,000+ regular monthly orders and 1,500–2,000 campaign monthly orders',
+      'Analyze sales, order-fulfilment, and CRM data to support operational monitoring and management decision-making',
+      'Automated recurring order-processing and reporting workflows—replacing manual address verification with a Pathao API address-normalization/validation pipeline and syncing courier customer ratings directly into the internal workspace',
+      'Built automated daily sales and order-dispatch reporting pipelines to eliminate repetitive manual spreadsheet compilation across 1,000–2,000 monthly orders',
+      'Collaborate cross-functionally across Sales, Creative, CRM, and Marketing teams and regularly present reports and recommendations to management',
     ],
     technologies: [
-      'React Native',
-      'Cross-Platform Mobile',
-      'Capacitor',
+      'SQL',
       'Python',
-      'BI Dashboards',
-      'CRM',
+      'Power BI',
+      'Excel',
+      'CRM Analytics',
+      'API Automation',
       'Process Automation',
     ],
   },
   {
-    id: 'gearmaster',
-    title: 'Co-Founder',
-    company: 'Gear Master',
-    location: 'Dhaka, BD',
-    startDate: 'Jun 2024',
+    id: 'thrivingskills',
+    title: 'Mobile App Developer (Part-Time Contractual)',
+    company: 'Thriving Skills',
+    location: 'Contractual',
+    startDate: 'Oct 2024',
     current: true,
     description:
-      'Leading Business Operations for bike accessories retail. Managing inventory and multi-channel engagement.',
+      'Initiated the company mobile-app initiative and independently leads ongoing React Native e-learning app development through Android (APK) and iOS preview builds.',
     highlights: [
-      'Leading Business Operations for a bike accessories retail startup',
-      'Managing inventory, sales growth strategies, and multi-channel customer engagement',
+      'Initiated the company mobile-app initiative and contributed to defining its core features and application direction',
+      'Leads ongoing app development using React Native and AI-agent-assisted coding workflows (https://github.com/Sajid-ul-Islam/thrivingskill.app)',
+      'Built end-to-end e-learning features supporting course browsing, student enrollment, payment processing, learning materials, course progress tracking, and course watching/learning',
+      'Completed both Android (APK) and iOS builds; currently in preview and testing ahead of planned store publication',
     ],
-    technologies: ['Retail', 'Business Management'],
+    technologies: ['React Native', 'JavaScript', 'TypeScript', 'E-Learning', 'AI-Assisted Dev'],
+  },
+  {
+    id: 'daraz',
+    title: 'Jr. Executive, Marketplace',
+    company: 'Daraz Bangladesh',
+    location: 'Bangladesh',
+    startDate: 'Jan 2020',
+    endDate: 'Jan 2022',
+    description:
+      'Supported seller acquisition and product acquisition, managing relationships with 150+ marketplace sellers (including 5+ Daraz Mall sellers) and driving campaign price optimization.',
+    highlights: [
+      'Managed relationships with 150+ marketplace sellers, including 5+ Daraz Mall sellers, supporting seller and product acquisition',
+      'Worked with category-wise Key Account Managers (KAMs) and top sellers during campaigns on product-price optimization using seller stock levels and competitor prices',
+      'Contributed to increasing team-wide seller acquisition average from 12–15 to 25–30 sellers per agent per month (2020 vs. 2021) via targeted follow-up with existing unverified sellers',
+      'Ranked 4th in the 11.11 campaign (2021) and 3rd in 12.12 seller cost-optimization support among KAM teams',
+    ],
+    technologies: ['Marketplace Ops', 'Seller Acquisition', 'Price Optimization', 'KAM Support'],
   },
   {
     id: 'nztex',
-    title: 'IT Executive',
+    title: 'IT Executive, QC R&D',
     company: 'NZ TEX GROUP',
     location: 'Rupganj, Narayanganj',
     startDate: 'Feb 2024',
     endDate: 'May 2024',
     description:
-      'Collaborated with the Research & Development Team to enhance product innovation. Delivered impactful presentations and reports to authorities and buyers.',
+      'Short-term role in the QC R&D function supporting technical and operational coordination.',
     highlights: [
-      'Collaborated with the Research & Development Team to enhance product innovation',
-      'Delivered impactful presentations and reports to authorities and buyers, enhancing stakeholder engagement',
+      'Short-term role in the QC R&D function',
+      'Supported R&D and QC reporting coordination before departing due to commute distance and environment readiness',
     ],
-    technologies: ['IT Support', 'R&D', 'Reporting'],
-  },
-  {
-    id: 'thrivingskills',
-    title: 'Associate – Online Sales & Customer Supports',
-    company: 'Thriving Skills',
-    location: 'Gulshan, Dhaka',
-    startDate: 'Oct 2023',
-    endDate: 'Jan 2024',
-    description:
-      'Spearheaded development of the Thriving Skills Mobile App and drove data-driven sales strategies to scale learner acquisition and retention.',
-    highlights: [
-      'Engineered the Thriving Skills Mobile App (https://github.com/Sajid-ul-Islam/thrivingskill.app) to expand e-learning course discovery and mobile learner engagement',
-      'Conducted comprehensive business and marketplace analysis, identifying high-demand curriculum opportunities that increased sales',
-      'Designed and executed targeted sales strategies and CRM retention workflows, improving learner lifetime engagement',
-    ],
-    technologies: [
-      'Mobile App',
-      'JavaScript',
-      'Market Analysis',
-      'CRM',
-      'Sales Strategy',
-      'E-Learning',
-    ],
-  },
-  {
-    id: 'daraz',
-    title: 'Jr. Executive – Marketplace',
-    company: 'Daraz Bangladesh Ltd.',
-    location: 'Banani, Dhaka',
-    startDate: 'Jan 2020',
-    endDate: 'Jan 2022',
-    description:
-      'Increased partner acquisitions by 50% through targeted outreach strategies. Managed key accounts and increased client satisfaction by 20%.',
-    highlights: [
-      'Drove a 50% increase in partner acquisitions by implementing targeted outreach strategies and enhancing brand visibility',
-      'Led successful campaigns and managed key accounts, increasing client satisfaction by 20% and driving revenue growth',
-      'Optimized Marketplace Health through vendor performance tracking',
-    ],
-    technologies: ['Marketplace', 'Acquisition', 'Account Management'],
-  },
-  {
-    id: 'hungrynaki',
-    title: 'Associate – Home Kitchen & Street Food',
-    company: 'HungryNaki (Sister concern of Daraz)',
-    location: 'Banani, Dhaka',
-    startDate: 'Jul 2021',
-    endDate: 'Jan 2022',
-    description:
-      'Identified 15% growth opportunities through in-depth marketplace analysis. Spearheaded partner acquisition initiatives, increasing the network by 25%.',
-    highlights: [
-      'Conducted in-depth business and marketplace analysis, identifying 15% growth opportunities that increased revenue',
-      'Spearheaded brand and partner acquisition initiatives, increasing partner network by 25%',
-      'Leveraged BI tools to identify hyper-local food trends',
-    ],
-    technologies: ['Business Analysis', 'Growth Strategy', 'BI Tools'],
+    technologies: ['IT Support', 'QC R&D', 'Reporting'],
   },
 ];
 
@@ -253,26 +195,52 @@ export const PROJECTS = [
     id: 'deen-bi-intel',
     title: 'DEEN BI Intel & Ops Automation',
     description:
-      'Executive business intelligence suite and automated operational workflow pipelines. Features weekly KPI dashboards, CRM customer retention models, and automated order exception alerts.',
+      'Sales and operational BI dashboards with automated daily sales, order-dispatch, and Pathao API address-validation pipelines supporting 1,000+ regular and 1,500–2,000 campaign monthly orders.',
     company: 'DEEN Commerce',
     featured: true,
-    technologies: ['Python', 'SQL', 'Business Intelligence', 'CRM Analytics', 'Automation'],
-    category: 'automation',
+    technologies: ['SQL', 'Python', 'Power BI', 'Excel', 'Pathao API', 'Process Automation'],
+    category: 'bi-viz',
     caseStudy: {
-      role: 'DataOps & Automation Architect',
-      timeline: '2025',
+      role: 'Business Analyst',
+      timeline: '2025 - Present',
       company: 'DEEN Commerce',
       problem:
-        'Operational performance tracking and customer retention analysis required repetitive manual data pulls and disparate reporting.',
+        'Daily sales, order-dispatch reporting, and manual address verification across 1,000–2,000 monthly orders required repetitive manual spreadsheet work.',
       solution:
-        'Engineered an end-to-end BI intelligence pipeline and operational notification engine that automatically syncs and visualizes weekly business metrics.',
+        'Built automated daily sales and order-dispatch reporting pipelines, a Pathao API address-normalization/validation workflow, and courier rating sync into the internal workspace.',
       impact: [
-        'Cut manual weekly reporting overhead by 40%.',
-        'Lifted customer repeat purchase rate by +15% via CRM re-engagement insights.',
+        'Eliminated repetitive manual spreadsheet compilation across 1,000+ regular and 1,500–2,000 campaign monthly orders.',
+        'Replaced manual address verification with automated Pathao API validation and courier rating sync.',
       ],
       metrics: [
-        { label: 'Reporting Overhead', value: '−40%' },
-        { label: 'Repeat Purchases', value: '+15%' },
+        { label: 'Monthly Orders', value: '1,000–2,000' },
+        { label: 'Reporting', value: 'Automated Daily' },
+      ],
+    },
+  },
+  {
+    id: 'huggingface-space',
+    title: 'Global Economical Analytics (Hugging Face)',
+    description:
+      'PGD capstone web application displaying global economic KPIs by country and organization, implementing machine learning models and interactive data analytics tools.',
+    liveUrl: 'https://huggingface.co/spaces/Sajid-ul-Islam/Global-Economical-Analytics',
+    featured: true,
+    technologies: ['Python', 'Hugging Face', 'Machine Learning', 'Plotly', 'Data Analytics'],
+    category: 'bi-viz',
+    caseStudy: {
+      role: 'Data & BI Analyst',
+      timeline: '2025',
+      problem:
+        'Comparing global economic KPIs across countries and organizations required unified interactive analytics and modeling.',
+      solution:
+        'Built and deployed Global Economical Analytics on Hugging Face Spaces with ML models and interactive KPI comparisons.',
+      impact: [
+        'Delivered country- and organization-level macroeconomic KPI exploration.',
+        'Completed as the Postgraduate Diploma (PGD) project in Data Science & Business Analytics.',
+      ],
+      metrics: [
+        { label: 'Hosting', value: 'Hugging Face' },
+        { label: 'Domain', value: 'Macro-Economics' },
       ],
     },
   },
@@ -315,7 +283,7 @@ export const PROJECTS = [
     technologies: ['Python', 'Streamlit', 'Automation', 'Data Ops'],
     category: 'automation',
     caseStudy: {
-      role: 'Solutions Architect & Builder',
+      role: 'Data & BI Analyst',
       timeline: '2024 - 2025',
       problem:
         'Operational tools and client trackers were scattered, causing high latency in access.',
@@ -331,72 +299,49 @@ export const PROJECTS = [
       ],
     },
   },
-  {
-    id: 'huggingface-space',
-    title: 'Hugging Face Space (EconVision)',
-    description:
-      'An interactive Hugging Face Space focused on global economic analytics, visual comparisons, and macro-trend index insights.',
-    liveUrl: 'https://huggingface.co/spaces/Sajid-ul-Islam/Global-Economical-Analytics',
-    featured: true,
-    technologies: ['Python', 'Hugging Face', 'Spaces', 'Streamlit', 'Data Visualization'],
-    category: 'bi-viz',
-    caseStudy: {
-      role: 'Data Scientist & Builder',
-      timeline: '2024',
-      problem:
-        'Comparing multiple macroeconomic index data series across countries required complex visual tooling.',
-      solution:
-        'Built and hosted a specialized economic analytics Space on Hugging Face using Streamlit/Gradio.',
-      impact: [
-        'Visualized global macroeconomic indicator correlations.',
-        'Created a clean interface for index pattern discovery.',
-      ],
-      metrics: [
-        { label: 'Hosting', value: 'Hugging Face' },
-        { label: 'Domain', value: 'Macro-Economics' },
-      ],
-    },
-  },
 ];
 
 // ===== SKILL GROUPS =====
 export const SKILL_GROUPS = [
   {
-    name: 'Data Analytics & BI',
+    name: 'Data Analysis & BI',
     skills: [
+      { name: 'SQL', category: 'Language', icon: 'fas fa-database', level: 90 },
       { name: 'Python', category: 'Language', icon: 'fab fa-python', level: 90 },
-      { name: 'SQL', category: 'Language', icon: 'fas fa-database', level: 88 },
+      { name: 'Power BI', category: 'BI', icon: 'fas fa-chart-bar', level: 88 },
+      { name: 'DAX', category: 'BI', icon: 'fas fa-calculator', level: 85 },
+      { name: 'Tableau', category: 'BI', icon: 'fas fa-chart-pie', level: 84 },
       { name: 'Pandas', category: 'Data', icon: 'fas fa-table', level: 88 },
-      { name: 'NumPy', category: 'Data', icon: 'fas fa-square-root-alt', level: 82 },
+      { name: 'NumPy', category: 'Data', icon: 'fas fa-square-root-alt', level: 84 },
       { name: 'Plotly', category: 'Visualization', icon: 'fas fa-chart-line', level: 85 },
-      { name: 'Dash', category: 'Visualization', icon: 'fas fa-tachometer-alt', level: 82 },
     ],
   },
   {
-    name: 'AI & Machine Learning',
+    name: 'Reporting & Operations',
     skills: [
-      { name: 'Scikit-learn', category: 'ML', icon: 'fas fa-brain', level: 80 },
-      { name: 'LLMs', category: 'AI', icon: 'fas fa-robot', level: 78 },
-      { name: 'RAG', category: 'AI', icon: 'fas fa-project-diagram', level: 75 },
-      { name: 'AI Agents', category: 'AI', icon: 'fas fa-microchip', level: 72 },
+      { name: 'Microsoft Excel', category: 'Reporting', icon: 'fas fa-file-excel', level: 90 },
+      { name: 'Google Sheets', category: 'Reporting', icon: 'fas fa-table', level: 88 },
+      { name: 'CRM Analysis', category: 'Business', icon: 'fas fa-users', level: 86 },
+      { name: 'Process Automation', category: 'Ops', icon: 'fas fa-cogs', level: 88 },
     ],
   },
   {
-    name: 'Development & Tools',
+    name: 'Application & Integration',
     skills: [
-      { name: 'JavaScript', category: 'Language', icon: 'fab fa-js', level: 78 },
-      { name: 'HTML/CSS', category: 'Web', icon: 'fab fa-html5', level: 85 },
+      { name: 'React Native', category: 'Mobile', icon: 'fab fa-react', level: 85 },
+      { name: 'JavaScript', category: 'Language', icon: 'fab fa-js', level: 84 },
+      { name: 'TypeScript', category: 'Language', icon: 'fas fa-code', level: 82 },
+      { name: 'React / Next.js', category: 'Web', icon: 'fab fa-react', level: 82 },
+      { name: 'API Integration', category: 'Integration', icon: 'fas fa-plug', level: 86 },
       { name: 'Git/GitHub', category: 'DevOps', icon: 'fab fa-git-alt', level: 85 },
-      { name: 'Docker', category: 'DevOps', icon: 'fab fa-docker', level: 72 },
-      { name: 'Linux', category: 'OS', icon: 'fab fa-linux', level: 80 },
-      { name: 'Flask', category: 'Framework', icon: 'fas fa-fire', level: 75 },
     ],
   },
   {
-    name: 'Databases',
+    name: 'AI & Databases',
     skills: [
-      { name: 'PostgreSQL', category: 'DB', icon: 'fas fa-database', level: 80 },
-      { name: 'MySQL', category: 'DB', icon: 'fas fa-database', level: 78 },
+      { name: 'AI-Assisted Dev', category: 'AI', icon: 'fas fa-robot', level: 86 },
+      { name: 'PostgreSQL', category: 'DB', icon: 'fas fa-database', level: 82 },
+      { name: 'MySQL', category: 'DB', icon: 'fas fa-database', level: 80 },
       { name: 'SQLite', category: 'DB', icon: 'fas fa-database', level: 82 },
     ],
   },
@@ -580,7 +525,7 @@ export const SOCIAL_LINKS = [
 
 // ===== AI BOT LOCAL INTEL =====
 export const LOCAL_INTEL = {
-  profile: `${PROFILE_INFO.name}. Co-Founder at CybrCraft & Forward Deployed Engineer based in Dhaka. Co-founder of CybrCraft (https://cybrcraft.com/ - modern web, cloud, and AI solutions agency), ex-DEEN Commerce, ex-Daraz (Alibaba). Expert in modern web architecture, cloud systems, and AI automation.`,
+  profile: `${PROFILE_INFO.name}. Data & Business Intelligence (BI) Analyst based in Dhaka, Bangladesh. Currently Business Analyst at DEEN Commerce (sales/order-fulfilment BI dashboards and Pathao API workflow automation across 1,000–2,000 monthly orders) and part-time Mobile App Developer at Thriving Skills; ex-Jr. Executive, Marketplace at Daraz Bangladesh.`,
   experience: EXPERIENCES.map(
     (exp) =>
       `${exp.title} @ ${exp.company} (${exp.startDate} - ${exp.endDate || 'Present'}) — ${exp.highlights?.[0] || exp.description}`,
@@ -589,7 +534,7 @@ export const LOCAL_INTEL = {
   skills: SKILL_GROUPS.flatMap((g) => g.skills.map((s) => s.name)).join(', '),
   projects: PROJECTS.map((p) => `${p.title} — ${p.description}`),
   certifications:
-    'Data Science & Business Analytics (PGD), Python for Data Science, Power BI Desktop, SQL Fundamentals, Machine Learning Basics.',
+    'PGD in Data Science & Business Analytics (ABP, 2025), BSc in Computer Science & Engineering (North South University, 2019), Research Publication in ICT4SD 2020.',
   learning: LEARNING_ITEMS.map((l) => `${l.name} — ${l.progress}% progress`),
   contact: {
     email: PROFILE_INFO.email,
@@ -601,7 +546,7 @@ export const LOCAL_INTEL = {
     huggingface: PROFILE_INFO.huggingface,
   },
   availability:
-    'Available for full-time roles, freelance projects, consulting, and collaboration. Open to remote and on-site opportunities in Dhaka.',
+    'Targeting Data Analyst and Business Intelligence (BI) Analyst roles involving data analysis, BI reporting, dashboard development, operational analytics, and data-driven business improvement.',
   gaming: `Favorite games: ${GAMING.favorites.map((g) => g.name).join(', ')}. ${GAMING.stats[0]?.value || '2400+'} hours logged.`,
 };
 
