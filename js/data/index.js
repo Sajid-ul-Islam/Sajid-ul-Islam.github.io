@@ -18,6 +18,7 @@ export const PROFILE_INFO = {
   linkedin: 'https://www.linkedin.com/in/sajidislamchowdhury/',
   huggingface: 'https://huggingface.co/spaces/Sajid-ul-Islam/',
   kaggle: 'https://www.kaggle.com/saajiidi',
+  detailedPortfolio: 'https://sajid-ul-islam.vercel.app/',
 };
 
 // ===== EDUCATION =====
