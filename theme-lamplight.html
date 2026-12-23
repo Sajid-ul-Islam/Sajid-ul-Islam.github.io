@@ -104,7 +104,7 @@
         </button>
         <div class="theme-switcher__menu" role="menu">
           <a href="index.html" class="theme-switcher__item is-active" role="menuitem">
-            <span class="theme-switcher__item-icon">💡</span>
+            <span class="theme-switcher__item-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span>
             <span class="theme-switcher__item-text">
               <strong>Lamplight &amp; Signal</strong>
               <small>Cinematic Scrub Engine</small>
@@ -112,7 +112,7 @@
             <span class="theme-switcher__badge">Default</span>
           </a>
           <a href="theme-sketchbook.html" class="theme-switcher__item" role="menuitem">
-            <span class="theme-switcher__item-icon">✒️</span>
+            <span class="theme-switcher__item-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg></span>
             <span class="theme-switcher__item-text">
               <strong>Sketchbook Ink</strong>
               <small>Hand-drawn SVG filters</small>
@@ -120,7 +120,7 @@
           </a>
           <div class="theme-switcher__divider"></div>
           <a href="resume.html" class="theme-switcher__item" role="menuitem">
-            <span class="theme-switcher__item-icon">📄</span>
+            <span class="theme-switcher__item-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
             <span class="theme-switcher__item-text">
               <strong>Interactive Resume</strong>
               <small>Printable &amp; Builder</small>
@@ -128,6 +128,7 @@
           </a>
         </div>
       </div>
+      <a href="resume.html" class="link" style="margin-right: 0.5rem;">Resume</a>
       <a href="#contact" class="btn btn--pill magnetic">Let's talk</a>
       <button class="header__burger" type="button" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><b class="sr-only">Menu</b>
@@ -145,9 +146,9 @@
     <div class="menu__themes">
       <p class="label">Switch Theme</p>
       <div class="menu__themes-grid">
-        <a href="index.html" class="menu__theme-chip is-active">💡 Lamplight (Default)</a>
-        <a href="theme-sketchbook.html" class="menu__theme-chip">✒️ Sketchbook</a>
-        <a href="resume.html" class="menu__theme-chip">📄 Resume</a>
+        <a href="index.html" class="menu__theme-chip is-active">Lamplight (Default)</a>
+        <a href="theme-sketchbook.html" class="menu__theme-chip">Sketchbook</a>
+        <a href="resume.html" class="menu__theme-chip">Resume</a>
       </div>
     </div>
     <p class="menu__foot">Sajid.Islam.Chowdhury@gmail.com · +880 1824-526054 · Dhaka, Bangladesh</p>
@@ -187,10 +188,10 @@
         <div class="hero__dash" aria-hidden="true">
           <div class="dash__head"><span class="dash__dot"></span>Impact dashboard · DEEN Commerce<span class="dash__live">2020 to 2026</span></div>
           <div class="dash__kpis">
-            <div class="dash__kpi"><span>Reporting overhead, automated</span><b data-dash="40">40</b></div>
-            <div class="dash__kpi"><span>Repeat-purchase uplift via CRM</span><b data-dash="15">15</b></div>
-            <div class="dash__kpi"><span>Partner acquisitions grown · Daraz</span><b data-dash="50">50</b></div>
-            <div class="dash__kpi dash__kpi--amber"><span>Products shipped · web · mobile · BI</span><b data-dash="4">4</b></div>
+            <div class="dash__kpi"><span>Campaign monthly orders · DEEN</span><b data-dash="2000">2000</b></div>
+            <div class="dash__kpi"><span>Marketplace sellers · Daraz</span><b data-dash="150">150</b></div>
+            <div class="dash__kpi"><span>Sellers / agent / mo · Daraz</span><b data-dash="30">30</b></div>
+            <div class="dash__kpi dash__kpi--amber"><span>Reporting pipelines · automated</span><b data-dash="4">4</b></div>
           </div>
           <div class="dash__charts">
             <figure class="dash__card dash__card--line">
@@ -201,7 +202,7 @@
                 <polyline class="dash__trend" points="8,112 48,108 88,100 128,88 168,73 208,58 248,50 292,44"/>
                 <circle class="dash__end" cx="292" cy="44" r="5"/>
               </svg>
-              <p class="dash__axis"><span>0%</span><span>+8%</span><span>+15%</span></p>
+              <p class="dash__axis"><span>1,000</span><span>1,500</span><span>2,000</span></p>
             </figure>
             <figure class="dash__card dash__card--bars">
               <figcaption>Reporting overhead</figcaption>
@@ -239,23 +240,23 @@
       <div class="stats__grid container">
         <div class="stat">
           <p class="stat__num"><span data-count="5">5</span><sup>+</sup></p>
-          <p class="stat__label">Years across commerce, analytics &amp; engineering</p>
+          <p class="stat__label">Years across commerce, analytics &amp; BI</p>
         </div>
         <div class="stat stat--amber">
-          <p class="stat__num"><span data-count="40">40</span><sup>%</sup></p>
-          <p class="stat__label">Reporting overhead automated away</p>
+          <p class="stat__num"><span data-count="2000">2000</span></p>
+          <p class="stat__label">Campaign monthly orders supported via BI &amp; ops</p>
         </div>
         <div class="stat">
-          <p class="stat__num"><sup>+</sup><span data-count="15">15</span><sup>%</sup></p>
-          <p class="stat__label">Repeat-purchase uplift from CRM workflows</p>
+          <p class="stat__num"><span data-count="150">150</span><sup>+</sup></p>
+          <p class="stat__label">Marketplace sellers managed at Daraz</p>
         </div>
         <div class="stat">
-          <p class="stat__num"><sup>+</sup><span data-count="50">50</span><sup>%</sup></p>
-          <p class="stat__label">Marketplace partner acquisitions at Daraz</p>
+          <p class="stat__num"><span data-count="30">30</span></p>
+          <p class="stat__label">Sellers/agent/month (up from 12–15) at Daraz</p>
         </div>
         <div class="stat">
           <p class="stat__num"><span data-count="4">4</span></p>
-          <p class="stat__label">Products shipped · web · mobile · automation · BI</p>
+          <p class="stat__label">Core BI, API &amp; mobile systems shipped</p>
         </div>
       </div>
 
@@ -481,17 +482,17 @@
           <li class="case" data-chart="drop">
             <button class="case__row" type="button" aria-expanded="false" aria-controls="case-1">
               <span class="case__idx">01</span>
-              <span class="case__title">Reporting on Autopilot</span>
-              <span class="case__metric">−40% overhead</span>
+              <span class="case__title">Daily Sales &amp; Dispatch Reporting</span>
+              <span class="case__metric">1,000–2,000 orders/mo</span>
               <span class="case__toggle" aria-hidden="true"></span>
             </button>
             <div class="case__detail" id="case-1" role="region">
               <div class="case__inner">
                 <div class="case__chart"></div>
                 <dl class="case__dl">
-                  <div><dt>Problem</dt><dd>Weekly performance reporting ate hours of analyst time, every single week.</dd></div>
-                  <div><dt>Approach</dt><dd>Built automated reporting pipelines around real operational data, with exception handling stakeholders can trust.</dd></div>
-                  <div><dt>Result</dt><dd>Reporting overhead fell by 40% — the numbers land every week without anyone chasing them.</dd></div>
+                  <div><dt>Problem</dt><dd>Daily sales and order-dispatch reporting across 1,000+ regular and 1,500–2,000 campaign monthly orders relied on repetitive manual spreadsheet compilation.</dd></div>
+                  <div><dt>Approach</dt><dd>Built automated daily sales and order-dispatch reporting pipelines alongside sales, fulfilment, and CRM dashboards at DEEN Commerce.</dd></div>
+                  <div><dt>Result</dt><dd>Eliminated repetitive manual spreadsheet compilation and delivered reliable daily operational visibility for management.</dd></div>
                 </dl>
               </div>
             </div>
@@ -499,17 +500,17 @@
           <li class="case" data-chart="aging">
             <button class="case__row" type="button" aria-expanded="false" aria-controls="case-2">
               <span class="case__idx">02</span>
-              <span class="case__title">Growth on the Marketplace Floor</span>
-              <span class="case__metric">+50% partners</span>
+              <span class="case__title">Pathao API Address &amp; Rating Sync</span>
+              <span class="case__metric">Automated API</span>
               <span class="case__toggle" aria-hidden="true"></span>
             </button>
             <div class="case__detail" id="case-2" role="region">
               <div class="case__inner">
                 <div class="case__chart"></div>
                 <dl class="case__dl">
-                  <div><dt>Problem</dt><dd>The marketplace needed more quality partners, but outreach was scattershot.</dd></div>
-                  <div><dt>Approach</dt><dd>Ran targeted partner acquisition with campaigns and performance tracking at Daraz Bangladesh.</dd></div>
-                  <div><dt>Result</dt><dd>Partner acquisitions up 50% through focused outreach and marketplace initiatives.</dd></div>
+                  <div><dt>Problem</dt><dd>Manual address verification and checking courier customer ratings slowed down recurring order-processing workflows.</dd></div>
+                  <div><dt>Approach</dt><dd>Built a Pathao API address-normalization/validation pipeline and synced courier customer ratings directly into the internal workspace.</dd></div>
+                  <div><dt>Result</dt><dd>Automated recurring order-processing workflows and reduced manual verification errors.</dd></div>
                 </dl>
               </div>
             </div>
@@ -517,17 +518,17 @@
           <li class="case" data-chart="margin">
             <button class="case__row" type="button" aria-expanded="false" aria-controls="case-3">
               <span class="case__idx">03</span>
-              <span class="case__title">Turning Buyers into Regulars</span>
-              <span class="case__metric">+15% repeat purchases</span>
+              <span class="case__title">Marketplace Seller Acquisition</span>
+              <span class="case__metric">25–30 sellers/mo</span>
               <span class="case__toggle" aria-hidden="true"></span>
             </button>
             <div class="case__detail" id="case-3" role="region">
               <div class="case__inner">
                 <div class="case__chart"></div>
                 <dl class="case__dl">
-                  <div><dt>Problem</dt><dd>One-time buyers outnumbered returning customers, and re-engagement ran on manual effort.</dd></div>
-                  <div><dt>Approach</dt><dd>Optimized CRM and customer re-engagement workflows end to end, measured against real purchase data.</dd></div>
-                  <div><dt>Result</dt><dd>Repeat purchases up 15% across the customer base.</dd></div>
+                  <div><dt>Problem</dt><dd>Seller acquisition averaged 12–15 sellers per agent per month, with unverified sellers stalling in onboarding.</dd></div>
+                  <div><dt>Approach</dt><dd>Managed 150+ sellers (including 5+ Daraz Mall sellers), executed targeted follow-up with unverified sellers, and partnered with KAMs on campaign price optimization.</dd></div>
+                  <div><dt>Result</dt><dd>Helped lift team average to 25–30 sellers/agent/month (2020 vs. 2021); ranked 4th in 11.11 (2021) and 3rd in 12.12 KAM cost-optimization support.</dd></div>
                 </dl>
               </div>
             </div>
@@ -535,17 +536,17 @@
           <li class="case" data-chart="network">
             <button class="case__row" type="button" aria-expanded="false" aria-controls="case-4">
               <span class="case__idx">04</span>
-              <span class="case__title">One Commerce System, Every Surface</span>
-              <span class="case__metric">web · mobile · API</span>
+              <span class="case__title">Global Economical Analytics &amp; E-Learning</span>
+              <span class="case__metric">BI · Mobile</span>
               <span class="case__toggle" aria-hidden="true"></span>
             </button>
             <div class="case__detail" id="case-4" role="region">
               <div class="case__inner">
                 <div class="case__chart"></div>
                 <dl class="case__dl">
-                  <div><dt>Problem</dt><dd>Storefront, orders, tracking and returns lived in separate tools that never quite agreed.</dd></div>
-                  <div><dt>Approach</dt><dd>Built DEEN Commerce as a unified web + mobile product: architected the cross-platform <a href="https://github.com/Sajid-ul-Islam/Cross_Ecom_Apps" target="_blank" rel="noopener" style="color: var(--amber); text-decoration: underline;">DEEN Mobile App</a> and lightweight <a href="https://github.com/Sajid-ul-Islam/deen-cap-app" target="_blank" rel="noopener" style="color: var(--amber); text-decoration: underline;">DEEN Mobile App Lite</a> with verified webhooks and failover.</dd></div>
-                  <div><dt>Result</dt><dd>One resilient ecosystem for storefront, checkout, orders, live tracking, and mobile distribution across iOS &amp; Android.</dd></div>
+                  <div><dt>Problem</dt><dd>Needed interactive macroeconomic KPI comparisons for PGD analytics and a dedicated mobile learning experience for Thriving Skills.</dd></div>
+                  <div><dt>Approach</dt><dd>Built <a href="https://huggingface.co/spaces/Sajid-ul-Islam/Global-Economical-Analytics" target="_blank" rel="noopener" style="color: var(--amber); text-decoration: underline;">Global Economical Analytics</a> on Hugging Face Spaces and led React Native development for <a href="https://github.com/Sajid-ul-Islam/thrivingskill.app" target="_blank" rel="noopener" style="color: var(--amber); text-decoration: underline;">Thriving Skills Mobile App</a>.</dd></div>
+                  <div><dt>Result</dt><dd>Delivered ML-backed global KPI analytics and completed Android (APK) and iOS preview builds for e-learning.</dd></div>
                 </dl>
               </div>
             </div>
@@ -583,7 +584,7 @@
             <a class="btn btn--amber magnetic" href="mailto:Sajid.Islam.Chowdhury@gmail.com?subject=Hello%20Sajid"><span>Email me</span><i aria-hidden="true">→</i></a>
             <a class="btn btn--ghost magnetic" href="https://www.linkedin.com/in/sajidislamchowdhury/" target="_blank" rel="noopener"><span>Connect on LinkedIn</span><i aria-hidden="true">↗</i></a>
           </div>
-          <div class="cta__meta">
+          <div class="cta__meta" aria-live="polite">
             <button class="cta__email" type="button" data-copy="Sajid.Islam.Chowdhury@gmail.com">Sajid.Islam.Chowdhury@gmail.com <span>Copy</span></button>
             <button class="cta__phone" type="button" data-copy="+880 1824-526054">+880 1824-526054 <span>Copy</span></button>
             <a class="link cta__resume" href="assets/docs/Sajid_Islam_Data_BI_Analyst_CV_3Pages.docx" download>Download résumé (DOCX)</a>
