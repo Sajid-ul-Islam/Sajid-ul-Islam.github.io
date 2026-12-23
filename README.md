@@ -1,9 +1,9 @@
 <h1 align="center">Hey, I'm Sajid Islam</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/-Forward%20Deployed%20Engineer-10B981?style=flat-square&logo=vercel&logoColor=white" />
-  <img src="https://img.shields.io/badge/-Data%20Scientist-2563EB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/-Business%20Analyst-059669?style=flat-square&logo=googleanalytics&logoColor=white" />
+  <img src="https://img.shields.io/badge/-Data%20%26%20BI%20Analyst-10B981?style=flat-square&logo=powerbi&logoColor=white" />
+  <img src="https://img.shields.io/badge/-SQL%20%26%20Python-2563EB?style=flat-square&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/-E--Commerce%20Ops-059669?style=flat-square&logo=googleanalytics&logoColor=white" />
   <img src="https://img.shields.io/badge/-Bangladesh-006A4E?style=flat-square&logo=bangladesh&logoColor=white" />
 </p>
 
@@ -14,9 +14,9 @@
 ---
 
 <p align="center">
-  <b>Co-Founder @ CybrCraft &middot; Forward Deployed Engineer</b><br/>
-  Turning ambiguous requirements into shipped software &middot; Modern Web, Cloud &amp; AI Solutions<br/>
-  Co-Founder at <a href="https://cybrcraft.com/"><b>CybrCraft</b></a> &middot; Ex-<b>DEEN Commerce</b> &middot; Ex-<b>Daraz (Alibaba Group)</b>
+  <b>Data &amp; Business Intelligence (BI) Analyst</b><br/>
+  E-Commerce Operations, Marketplace Performance, Reporting &amp; Workflow Automation<br/>
+  Business Analyst @ <b>DEEN Commerce</b> &middot; Mobile App Developer @ <b>Thriving Skills</b> &middot; Ex-<b>Daraz Bangladesh</b>
 </p>
 
 <br/>
@@ -46,10 +46,9 @@
 ### Portfolio Themes & Experiences
 
 Experience the portfolio across tailored designs:
-- 💡 [**Lamplight & Signal (Default)**](https://sajid-ul-islam.github.io/) — Cinematic scroll-driven story, WebP frame scrubbing, procedural canvas, and KPI impact dashboard.
-- ✒️ [**Sketchbook Ink**](https://sajid-ul-islam.github.io/theme-sketchbook.html) — Hand-drawn aesthetic with SVG displacement ink filters.
-- ⚡ [**Tactical Forge**](https://sajid-ul-islam.github.io/theme-tactical.html) — High-energy unified theme merging Tactical HUD and Ironforge Studio with terminal CLI, cyber telemetry HUD, audio engine, hero visual reels, and 3D flip cards.
-- 📄 [**Interactive Resume**](https://sajid-ul-islam.github.io/resume.html) — Clean printable and customizable resume builder.
+- [**Lamplight & Signal (Default)**](https://sajid-ul-islam.github.io/) — Cinematic scroll-driven story, WebP frame scrubbing, procedural canvas, and KPI impact dashboard.
+- [**Sketchbook Ink**](https://sajid-ul-islam.github.io/theme-sketchbook.html) — Hand-drawn aesthetic with SVG displacement ink filters.
+- [**Interactive Resume**](https://sajid-ul-islam.github.io/resume.html) — Clean, ATS-friendly printable resume.
 
 <br/>
 

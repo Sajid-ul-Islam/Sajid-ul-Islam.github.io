@@ -12,7 +12,7 @@ This approach guarantees that:
 ### 1. Default Primary Theme (`index.html`)
 - `index.html` directly serves the primary **Lamplight & Signal** cinematic theme with zero redirect delays, full SEO metadata, and instant rendering.
 - `theme-lamplight.html` is maintained as a seamless entry point and alias.
-- Users can switch to any other theme (Tactical Forge, Sketchbook Ink) at any time via the persistent Theme Switcher header menu.
+- Users can switch to any other theme (`Sketchbook Ink`, `Interactive Resume`) at any time via the persistent Theme Switcher header menu.
 
 ### 2. Unified Global Data (`js/data/index.js`)
 - Exposes `window.PortfolioData` as the single source of truth for the entire portfolio.
@@ -27,9 +27,7 @@ This approach guarantees that:
 ## Current Themes
 - **Lamplight & Signal (Default)** (`index.html` / `theme-lamplight.html`): Cinematic scroll-driven story with WebP scrubbed image sequences, procedural canvas motes/bars, live KPI impact dashboard, and case files.
 - **Sketchbook Ink** (`theme-sketchbook.html`): High-aesthetic hand-drawn sketch dashboard built using Tailwind and SVG displacement filters.
-- **Tactical Forge** (`theme-tactical.html`): High-energy unified theme merging Tactical HUD and Ironforge Studio. Features interactive terminal CLI, cyber telemetry HUD, audio engine, hero visual reels with Ken Burns playback, athletic marquee tickers, and interactive 3D flip cards for career milestones.
-- **Legacy Ironforge Gateway** (`theme-ironforge.html`): Zero-delay gateway redirecting historical bookmarks to Tactical Forge.
-- **Interactive Resume** (`resume.html`): Clean, ATS-optimized printable resume with live company credentials.
+- **Interactive Resume** (`resume.html`): Clean, ATS-optimized printable resume.
 
 ---
 
@@ -43,8 +41,6 @@ If a developer needs to add a new theme layout (e.g., `theme-cyberpunk.html`):
    ```
 3. **Add Navigation Switcher**: Put the Theme switcher dropdown/links in your navigation bar, referencing the separate HTML files:
    - `theme-sketchbook.html`
-   - `theme-tactical.html`
-   - `theme-ironforge.html`
    - `theme-cyberpunk.html`
    Remember to update the dropdown switcher list in all other themes too.
 4. **Initialize Switcher & Tracking**: At the end of your theme's script block, register the teardrop ripple handler and trace the active file:
