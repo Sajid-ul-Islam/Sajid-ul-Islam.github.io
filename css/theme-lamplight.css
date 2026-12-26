@@ -244,8 +244,8 @@ body {
 }
 .split-mask {
   overflow: hidden;
-  padding: 0.06em 0.08em 0.12em 0;
-  margin: -0.06em -0.08em -0.12em 0;
+  padding: 0.1em 0.08em 0.18em 0;
+  margin: -0.1em -0.08em -0.18em 0;
   vertical-align: top;
 }
 .split-char {

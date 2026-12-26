@@ -20,6 +20,7 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
 
   let lenis = null;
   let ctaTrigger = null;
+  let heroIntroTl = null;
 
   /* ------------------------------------------------------------------------
      Utilities
@@ -1186,6 +1187,13 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
 
     const onHeroUpdate = (self) => {
       const p = self.progress;
+      if (p > 0.001) {
+        if (heroIntroTl && heroIntroTl.progress() < 1) {
+          heroIntroTl.progress(1);
+        }
+        const title = $('.hero__title');
+        if (title) title.classList.add('is-free');
+      }
       if (hero.classList.contains('has-video')) {
         scrub.set(clamp01(p / VIDEO_END));
         hero.style.setProperty('--reveal', smooth(FADE_FROM, FADE_TO, p).toFixed(3));
@@ -1264,29 +1272,38 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
   }
 
   function heroIntro() {
-    const tl = gsap.timeline();
-    tl.to(
-      units($('.hero__title')),
-      {
-        yPercent: 0,
-        duration: 1.5,
-        ease: 'expo.out',
-        stagger: 0.028,
-        onComplete: () => $('.hero__title').classList.add('is-free'),
-      },
-      0,
-    )
-      .to('.hero__eyebrow', { clipPath: 'inset(0 0% 0 0)', duration: 1.4, ease: 'expo.inOut' }, 0.2)
+    const title = $('.hero__title');
+    heroIntroTl = gsap.timeline();
+    heroIntroTl
+      .to(
+        units(title),
+        {
+          yPercent: 0,
+          duration: 0.9,
+          ease: 'expo.out',
+          stagger: 0.02,
+          onComplete: () => {
+            if (title) title.classList.add('is-free');
+          },
+        },
+        0,
+      )
+      .to('.hero__eyebrow', { clipPath: 'inset(0 0% 0 0)', duration: 1.0, ease: 'expo.inOut' }, 0.1)
       .to(
         ['.hero__lede', '.hero__cue'],
-        { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12 },
-        0.6,
+        { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08 },
+        0.35,
       )
       .to(
         '.header',
-        { opacity: 1, y: 0, duration: 1, ease: 'expo.out', clearProps: 'transform' },
-        0.7,
+        { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', clearProps: 'transform' },
+        0.4,
       );
+
+    if (scrollY > 10) {
+      heroIntroTl.progress(1);
+      if (title) title.classList.add('is-free');
+    }
   }
 
   function initStats() {
