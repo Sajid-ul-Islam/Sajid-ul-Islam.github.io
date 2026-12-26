@@ -99,14 +99,21 @@
 
         .profile-controls {
             margin-top: 10px;
-            display: flex;
+            display: none;
             flex-direction: column;
             gap: 5px;
             align-items: center;
+            width: 100%;
+        }
+
+        body.is-edit .profile-controls {
+            display: flex;
         }
 
         .control-input {
-            width: 80%;
+            flex: 1 1 0;
+            min-width: 0;
+            width: 100%;
         }
 
         .contact-list {
@@ -357,6 +364,7 @@
             }
 
             .main-content {
+                order: -1;
                 padding: 30px;
             }
 
@@ -409,6 +417,7 @@
                 </div>
 
                 <div class="profile-controls">
+                    <script>if (new URLSearchParams(location.search).has('edit')) document.body.classList.add('is-edit');</script>
                     <input type="file" id="imgUpload" accept="image/*" style="display: none;">
                     <label for="imgUpload"
                         style="font-size: 0.75rem; color: #666; cursor: pointer; text-decoration: underline;">Change

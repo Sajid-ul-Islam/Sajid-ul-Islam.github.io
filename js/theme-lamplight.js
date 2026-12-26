@@ -111,25 +111,6 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
     });
   }
 
-  // Film grain: one small noise tile rendered once, tiled and jittered by CSS
-  function initGrain() {
-    try {
-      const size = 160;
-      const c = document.createElement('canvas');
-      c.width = c.height = size;
-      const ctx = c.getContext('2d');
-      const img = ctx.createImageData(size, size);
-      for (let i = 0; i < img.data.length; i += 4) {
-        const v = Math.random() * 255;
-        img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-        img.data[i + 3] = Math.random() * 200;
-      }
-      ctx.putImageData(img, 0, 0);
-      document.documentElement.style.setProperty('--grain-img', `url(${c.toDataURL('image/png')})`);
-    } catch {
-      /* grain is decorative */
-    }
-  }
 
   function initClock() {
     const el = $('.footer__time');
@@ -1066,99 +1047,51 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
   };
 
   /* ------------------------------------------------------------------------
-     Lenis
-     ------------------------------------------------------------------------ */
-  function initLenis() {
-    if (reduceMotion || typeof window.Lenis === 'undefined') return;
-    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-    lenis.stop();
-  }
-
-  /* ------------------------------------------------------------------------
-     Header, progress, cursor, magnetic, velocity skew, marquee
+     Header, progress, magnetic, velocity skew, marquee
      ------------------------------------------------------------------------ */
   function initChrome() {
     const header = $('.header');
     const bar = $('.progress i');
+    const sw = $('#themeSwitcher');
     const onScroll = (y, dir, prog) => {
-      bar.style.transform = `scaleX(${prog})`;
+      if (bar) bar.style.transform = `scaleX(${prog})`;
+      if (header) header.classList.toggle('is-scrolled', y > 32);
+      if (sw && sw.classList.contains('is-open')) {
+        sw.classList.remove('is-open');
+        const btn = $('.theme-switcher__btn', sw);
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
       if ($('#menu').classList.contains('is-open')) return;
-      header.classList.toggle('is-hidden', y > 240 && dir > 0);
+      if (header) header.classList.toggle('is-hidden', y > 240 && dir > 0);
     };
-    if (lenis) lenis.on('scroll', (e) => onScroll(e.scroll, e.direction, e.progress || 0));
-    else {
-      let lastY = scrollY;
-      addEventListener(
-        'scroll',
-        () => {
-          const max = document.documentElement.scrollHeight - innerHeight;
-          onScroll(scrollY, scrollY > lastY ? 1 : -1, max > 0 ? scrollY / max : 0);
-          lastY = scrollY;
-        },
-        { passive: true },
-      );
-    }
+    let lastY = scrollY;
+    addEventListener(
+      'scroll',
+      () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        onScroll(scrollY, scrollY > lastY ? 1 : -1, max > 0 ? scrollY / max : 0);
+        lastY = scrollY;
+      },
+      { passive: true },
+    );
 
     // Velocity skew on section titles + reactive marquee
     const titles = $$('.title');
     const skewTo = titles.map((el) => gsap.quickTo(el, 'skewX', { duration: 0.6, ease: 'power3' }));
     const track = $('.marquee__track');
     track.innerHTML += track.innerHTML;
-    let x = 0,
-      dir = 1;
+    let x = 0;
     gsap.ticker.add((time, dt) => {
-      const vel = lenis ? lenis.velocity : 0;
-      if (lenis && Math.abs(vel) > 0.1) dir = vel > 0 ? 1 : -1;
-      const skew = gsap.utils.clamp(-6, 6, -vel * 0.3);
-      skewTo.forEach((f) => f(skew));
+      skewTo.forEach((f) => f(0));
       const half = track.scrollWidth / 2;
       if (half) {
-        x -= (1 + Math.min(Math.abs(vel) * 0.35, 10)) * dir * dt * 0.06;
+        x -= dt * 0.06;
         x = gsap.utils.wrap(-half, 0, x);
         track.style.transform = `translate3d(${x}px,0,0)`;
       }
     });
 
     if (!finePointer) return;
-
-    // Custom cursor
-    const cursor = $('.cursor');
-    const dot = $('.cursor__dot');
-    const ring = $('.cursor__ring');
-    const label = $('.cursor__label');
-    const dx = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3' });
-    const dy = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3' });
-    const rx = gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3' });
-    const ry = gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3' });
-    addEventListener(
-      'pointermove',
-      (e) => {
-        dx(e.clientX);
-        dy(e.clientY);
-        rx(e.clientX);
-        ry(e.clientY);
-        cursor.classList.remove('is-hidden');
-      },
-      { passive: true },
-    );
-    document.addEventListener('pointerleave', () => cursor.classList.add('is-hidden'));
-    document.addEventListener('pointerover', (e) => {
-      const target = e.target instanceof Element ? e.target : null;
-      if (!target) return;
-      const lab = target.closest('[data-cursor-label]');
-      const hov = target.closest('a, button');
-      if (lab && !(hov && hov !== lab)) {
-        cursor.classList.add('is-label');
-        cursor.classList.remove('is-hover');
-        label.textContent = lab.dataset.cursorLabel;
-      } else {
-        cursor.classList.remove('is-label');
-        cursor.classList.toggle('is-hover', !!hov);
-      }
-    });
 
     // Magnetic buttons
     $$('.magnetic').forEach((el) => {
@@ -1790,24 +1723,24 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
             { opacity: 1, ease: 'power1.inOut', duration: 0.08 },
             0.55,
           )
-          .fromTo(rest[0], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.1 }, 0.18)
+          .fromTo(rest[0], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.08 }, 0)
           .fromTo(
             l1,
             { yPercent: 115, rotation: 6 },
-            { yPercent: 0, rotation: 0, ease: 'power3.out', stagger: 0.01, duration: 0.18 },
-            0.22,
+            { yPercent: 0, rotation: 0, ease: 'power3.out', stagger: 0.008, duration: 0.14 },
+            0.02,
           )
           .fromTo(
             l2,
             { yPercent: 115, rotation: 6 },
-            { yPercent: 0, rotation: 0, ease: 'power3.out', stagger: 0.015, duration: 0.18 },
-            0.34,
+            { yPercent: 0, rotation: 0, ease: 'power3.out', stagger: 0.01, duration: 0.14 },
+            0.06,
           )
           .fromTo(
             rest.slice(1),
-            { opacity: 0, y: 30 },
-            { opacity: 1, y: 0, ease: 'power2.out', stagger: 0.04, duration: 0.16 },
-            0.5,
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, ease: 'power2.out', stagger: 0.03, duration: 0.14 },
+            0.1,
           )
           .to({}, { duration: 0.3 }); // Hold the completed contact details before releasing the pin.
         return () => {
@@ -1900,68 +1833,6 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
   }
 
   /* ------------------------------------------------------------------------
-     Preloader
-     ------------------------------------------------------------------------ */
-  function runPreloader(onReveal) {
-    const pre = $('.preloader');
-    const countEl = $('.preloader__count');
-    const bar = $('.preloader__bar i');
-    const img = $('.hero__fallback img');
-    const imgReady = new Promise((r) => {
-      if (img.complete) r();
-      else {
-        img.addEventListener('load', r, { once: true });
-        img.addEventListener('error', r, { once: true });
-      }
-    });
-    const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-    const minTime = new Promise((r) => setTimeout(r, reduceMotion ? 200 : 1100));
-    const cap = new Promise((r) => setTimeout(r, 3500));
-    // Hold the curtain until the intro clip's first frame is ready too (or it fails / isn't
-    // used), so visitors don't see the boardroom photo flash before the laptop clip.
-    const heroVideo = $('.hero .scrub-seq, .hero .scrub-video');
-    const videoReady = new Promise((r) => {
-      if (
-        !heroVideo ||
-        !heroVideo.isConnected ||
-        heroVideo.readyState >= 2 ||
-        heroVideo.dataset.ready
-      )
-        return r();
-      heroVideo.addEventListener('loadeddata', r, { once: true });
-      heroVideo.addEventListener('seqready', r, { once: true });
-      heroVideo.addEventListener('error', r, { once: true });
-      new MutationObserver(() => {
-        if (!heroVideo.isConnected) r();
-      }).observe(heroVideo.parentNode, { childList: true });
-    });
-    const ready = Promise.race([Promise.all([imgReady, fonts, minTime, videoReady]), cap]);
-
-    const s = { v: 0 };
-    const render = () => {
-      countEl.textContent = String(Math.round(s.v)).padStart(3, '0');
-      bar.style.transform = `scaleX(${s.v / 100})`;
-    };
-    const t1 = gsap.to(s, { v: 86, duration: 2.2, ease: 'power2.out', onUpdate: render });
-
-    ready.then(() => {
-      t1.kill();
-      ScrollTrigger.refresh();
-      gsap
-        .timeline()
-        .to(s, { v: 100, duration: 0.45, ease: 'power2.inOut', onUpdate: render })
-        .to('.preloader__inner', { opacity: 0, y: -20, duration: 0.4, ease: 'power2.in' })
-        .to('.preloader__panel--top', { yPercent: -100, duration: 1.2, ease: 'expo.inOut' })
-        .to('.preloader__panel--bottom', { yPercent: 100, duration: 1.2, ease: 'expo.inOut' }, '<')
-        .add(() => {
-          pre.style.pointerEvents = 'none';
-          onReveal();
-        }, '<.35')
-        .add(() => pre.remove());
-    });
-  }
-
-  /* ------------------------------------------------------------------------
      Theme Switcher
      ------------------------------------------------------------------------ */
   function initThemeSwitcher() {
@@ -2015,7 +1886,6 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
      Boot
      ------------------------------------------------------------------------ */
   function boot() {
-    initGrain();
     initCopy();
     initClock();
     initMenu();
@@ -2024,8 +1894,6 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
 
     if (!hasGSAP) {
       // Libraries failed to load: show the static, fully readable page
-      const pre = $('.preloader');
-      if (pre) pre.remove();
       $$('.scrub-video, .scrub-seq').forEach((v) => v.remove());
       initCases();
       return;
@@ -2039,21 +1907,20 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
       $$('.scrub-video, .scrub-seq').forEach((v) => v.remove());
       $$('canvas.field').forEach((c) => c.remove());
       const bar = $('.progress i');
-      addEventListener(
-        'scroll',
-        () => {
-          const max = document.documentElement.scrollHeight - innerHeight;
-          bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-        },
-        { passive: true },
-      );
-      const pre = $('.preloader');
-      if (pre) pre.remove();
+      if (bar) {
+        addEventListener(
+          'scroll',
+          () => {
+            const max = document.documentElement.scrollHeight - innerHeight;
+            bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+          },
+          { passive: true },
+        );
+      }
       return;
     }
 
     $$('[data-split]').forEach(splitText);
-    initLenis();
     initFields();
     initScrubVideos();
     initScrubSequences();
@@ -2071,10 +1938,7 @@ import { buildCaseChart, attachCaseChart } from './lamplight-charts.js';
     initFooter();
     initGenericReveals();
 
-    runPreloader(() => {
-      heroIntro();
-      if (lenis) lenis.start();
-    });
+    heroIntro();
 
     if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
     addEventListener('load', () => ScrollTrigger.refresh());

@@ -7,7 +7,8 @@
   <meta name="description"
     content="Sajid Islam - Data Scientist & Business Analyst specializing in Python, SQL, Power BI, and machine learning.">
   <meta name="author" content="Sajid Islam">
-  <title>Sajid Islam â€” Sketchbook Ink Theme</title>
+  <title>Sajid Islam — Sketchbook Ink Theme</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
   <!-- Google Fonts -->
   <link
@@ -784,11 +785,12 @@
 
   <!-- NAVIGATION BAR -->
   <nav
-    class="relative z-50 flex items-center justify-center px-4 py-4 lg:py-8 border-b border-[var(--border-color)] bg-[var(--bg)]/90 backdrop-blur-md sticky top-0"
+    class="relative z-50 flex items-center justify-center px-4 py-4 lg:py-8 border-b border-[var(--border-color)] backdrop-blur-md sticky top-0"
+    style="background: color-mix(in srgb, var(--bg) 88%, transparent);"
     id="main-nav">
     <div class="flex w-full max-w-6xl items-center justify-between gap-4">
-      <span class="flex items-center font-mono text-xl font-bold tracking-wider">
-        <a href="/" class="sk-text text-[var(--fg)] hover:text-[var(--accent)] transition-colors owner-name"></a>
+      <span class="flex items-center font-mono text-xl font-bold tracking-wider whitespace-nowrap">
+        <a href="/" class="sk-text text-[var(--fg)] hover:text-[var(--accent)] transition-colors owner-name whitespace-nowrap"></a>
       </span>
 
       <!-- Desktop Links -->
@@ -922,11 +924,11 @@
           <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
             <a href="resume.html" target="_blank"
               class="px-6 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--fg)] border border-[var(--ink)] rounded-full hover:bg-[var(--accent)] hover:text-[var(--bg)] transition-all btn-sketch">
-              <i class="fas fa-file-pdf mr-2"></i> Download Resume
+              <i class="fas fa-file-alt mr-2"></i> View Resume
             </a>
-            <a href="#" target="_blank" rel="noopener"
+            <a href="mailto:Sajid.Islam.Chowdhury@gmail.com"
               class="px-6 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--bg)] bg-[var(--fg)] border border-[var(--fg)] rounded-full hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--bg)] transition-all">
-              <i class="fab fa-whatsapp mr-2"></i> Let's Connect
+              <i class="fas fa-envelope mr-2"></i> Let's Connect
             </a>
           </div>
 
@@ -1043,9 +1045,9 @@
                 Showcase</span>
               <h2 class="mt-3 font-serif text-3xl md:text-4xl font-normal">Featured Works</h2>
             </div>
-            <a href="#" target="_blank"
+            <a href="https://github.com/Sajid-ul-Islam?tab=repositories" target="_blank" rel="noopener"
               class="font-mono text-xs text-[var(--muted)] hover:text-[var(--accent)] uppercase tracking-wider transition-colors github-link">
-              All Repositories â†’
+              All Repositories &rarr;
             </a>
           </div>
 
@@ -1327,7 +1329,7 @@
 
     // â”€â”€ Dynamic renderers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderProfile(info) {
-      document.title = `${info.name} â€” Sketchbook Ink Theme`;
+      document.title = `${info.name} — Sketchbook Ink Theme`;
       document.querySelectorAll('.owner-name').forEach(el => el.textContent = info.name);
       document.querySelectorAll('.github-link').forEach(a => a.href = info.github || '#');
 
@@ -1395,7 +1397,7 @@
               <p class="text-sm text-[var(--fg-dim)] mt-1">${edu.institution}</p>
               <div class="flex items-center gap-3 mt-2 text-xs font-mono text-[var(--muted)]">
                 <span>Graduated: ${edu.date}</span>
-                <span>â€¢</span>
+                <span>&bull;</span>
                 <span>${edu.location || 'Dhaka, BD'}</span>
               </div>
             </div>
@@ -1413,8 +1415,13 @@
         const tags = proj.technologies.map(t => `<span class="font-mono text-[10px] text-[var(--muted)]">#${t}</span>`).join('\n');
         const isApp = proj.category === 'automation' || proj.category === 'web-apps';
         const badge = isApp ? 'App' : (proj.category === 'bi-viz' ? 'BI Viz' : (proj.category === 'ml-ai' ? 'ML AI' : 'Project'));
-        const url = proj.liveUrl || proj.githubUrl || '#';
+        const url = proj.liveUrl || proj.githubUrl || '';
         const icon = proj.liveUrl ? 'fa-external-link-alt' : 'fa-code';
+        const linkHtml = url
+          ? `<a href="${url}" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 font-mono text-xs text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">
+            ${proj.liveUrl ? 'Launch App' : 'View Code'} <i class="fas ${icon} text-[10px]"></i>
+          </a>`
+          : `<span class="mt-6 inline-flex items-center gap-2 font-mono text-xs text-[var(--muted)]">Internal Production System</span>`;
         const el = document.createElement('div');
         el.className = 'sk-box rounded-xl p-6 bg-[var(--bg)] flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300 sk-reveal';
         el.style.setProperty('--reveal-delay', `${idx * 0.12}s`);
@@ -1427,9 +1434,7 @@
             <p class="mt-3 text-sm text-[var(--fg-dim)] leading-relaxed">${proj.description}</p>
             <div class="mt-4 flex flex-wrap gap-2">${tags}</div>
           </div>
-          <a href="${url}" target="_blank" class="mt-6 inline-flex items-center gap-2 font-mono text-xs text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">
-            Launch App <i class="fas ${icon} text-[10px]"></i>
-          </a>`;
+          ${linkHtml}`;
         c.appendChild(el);
         revealObserver.observe(el);
       });

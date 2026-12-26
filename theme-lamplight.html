@@ -44,6 +44,7 @@
   <meta name="twitter:image:alt" content="Sajid Islam, Data &amp; Business Intelligence (BI) Analyst: From noise to decisions.">
 
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -54,30 +55,11 @@
   <script>document.documentElement.classList.add('js');</script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script type="module" src="js/theme-lamplight.js"></script>
 
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <!-- Preloader -->
-  <div class="preloader" aria-hidden="true">
-    <div class="preloader__panel preloader__panel--top"></div>
-    <div class="preloader__panel preloader__panel--bottom"></div>
-    <div class="preloader__inner">
-      <span class="preloader__label">Sajid Islam · Loading</span>
-      <span class="preloader__count">000</span>
-      <span class="preloader__bar"><i></i></span>
-    </div>
-  </div>
-
-  <div class="grain" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><i></i></div>
-  <div class="cursor" aria-hidden="true">
-    <div class="cursor__ring"><span class="cursor__label"></span></div>
-    <div class="cursor__dot"></div>
-  </div>
 
   <!-- Header -->
   <header class="header">
@@ -107,7 +89,7 @@
             <span class="theme-switcher__item-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span>
             <span class="theme-switcher__item-text">
               <strong>Lamplight &amp; Signal</strong>
-              <small>Cinematic Scrub Engine</small>
+              <small>Editorial BI Portfolio</small>
             </span>
             <span class="theme-switcher__badge">Default</span>
           </a>
@@ -195,7 +177,7 @@
           </div>
           <div class="dash__charts">
             <figure class="dash__card dash__card--line">
-              <figcaption>Repeat purchase rate</figcaption>
+              <figcaption>Monthly orders · DEEN</figcaption>
               <svg viewBox="0 0 300 120" preserveAspectRatio="none">
                 <line class="dash__grid" x1="0" x2="300" y1="20" y2="20"/><line class="dash__grid" x1="0" x2="300" y1="60" y2="60"/><line class="dash__grid" x1="0" x2="300" y1="100" y2="100"/>
                 <line class="dash__zero" x1="0" x2="300" y1="63" y2="63"/>
@@ -205,7 +187,7 @@
               <p class="dash__axis"><span>1,000</span><span>1,500</span><span>2,000</span></p>
             </figure>
             <figure class="dash__card dash__card--bars">
-              <figcaption>Reporting overhead</figcaption>
+              <figcaption>Manual reporting</figcaption>
               <svg viewBox="0 0 160 120" preserveAspectRatio="none">
                 <rect class="dash__bar" x="6" y="8" width="22" height="104"/>
                 <rect class="dash__bar" x="38" y="34" width="22" height="78"/>
@@ -213,10 +195,10 @@
                 <rect class="dash__bar" x="102" y="86" width="22" height="26"/>
                 <rect class="dash__bar dash__bar--hot" x="134" y="103" width="22" height="9"/>
               </svg>
-              <p class="dash__axis"><span>10 hrs</span><span>6 hrs</span></p>
+              <p class="dash__axis"><span>10 hrs</span><span>Automated</span></p>
             </figure>
             <figure class="dash__card dash__card--donut">
-              <figcaption>Focus areas</figcaption>
+              <figcaption>Core stack</figcaption>
               <svg viewBox="0 0 120 120">
                 <circle class="dash__ring" cx="60" cy="60" r="44"/>
                 <circle class="dash__seg" cx="60" cy="60" r="44" data-from="0" data-to=".34"/>
@@ -226,7 +208,7 @@
                 <circle class="dash__seg dash__seg--hot" cx="60" cy="60" r="44" data-from=".88" data-to=".98"/>
                 <text class="dash__donut-num" x="60" y="68" text-anchor="middle">5</text>
               </svg>
-              <p class="dash__axis dash__axis--legend"><span>WEB</span><span>APP</span><span>API</span><span>DATA</span><span>AI</span></p>
+              <p class="dash__axis dash__axis--legend"><span>SQL</span><span>BI</span><span>PY</span><span>API</span><span>CRM</span></p>
             </figure>
           </div>
         </div>
@@ -296,35 +278,35 @@
         <div class="pillars__intro">
           <p class="label">Three pillars</p>
           <h2 class="title" data-split="chars">How I <em>work.</em></h2>
-          <p class="pillars__sub">Three disciplines, one outcome: software that ships sooner and holds up in production.</p>
+          <p class="pillars__sub">Three disciplines, one outcome: data that moves faster from raw tables to real decisions.</p>
           <p class="pillars__count" aria-hidden="true"><b>01</b> / 03</p>
         </div>
 
         <article class="pillar">
           <span class="pillar__index" aria-hidden="true">01</span>
           <svg class="pillar__icon draw" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="4"/><path d="M6 18h36M18 18v24M24 36v-8M30 36V26M36 36v-12"/></svg>
-          <h3 class="pillar__title">Product-Minded Engineering</h3>
-          <p class="pillar__lead">Build the real thing.</p>
-          <p class="pillar__body">I start with the actual problem — talking to users and stakeholders — then turn ambiguous requirements into concrete flows, APIs, UI states and testable behaviour.</p>
-          <span class="chip">Web + mobile · one codebase</span>
+          <h3 class="pillar__title">Decision-First BI &amp; SQL</h3>
+          <p class="pillar__lead">Start with the KPI.</p>
+          <p class="pillar__body">I translate messy operational questions into clean SQL models, DAX measures, and interactive Power BI or Tableau dashboards that teams actually check every morning.</p>
+          <span class="chip">SQL · Power BI · Tableau</span>
         </article>
 
         <article class="pillar">
           <span class="pillar__index" aria-hidden="true">02</span>
           <svg class="pillar__icon draw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16"/><path d="M24 26V16M24 26l7 5M20 4h8M24 4v6"/></svg>
-          <h3 class="pillar__title">Systems &amp; Integration</h3>
-          <p class="pillar__lead">Make systems talk.</p>
-          <p class="pillar__body">I build the glue layer around existing platforms: WooCommerce and WordPress, REST services, webhooks, auth, caching and idempotent workflows that survive contact with reality.</p>
-          <span class="chip">Idempotent · verified · failover</span>
+          <h3 class="pillar__title">Reporting &amp; API Automation</h3>
+          <p class="pillar__lead">Kill manual spreadsheets.</p>
+          <p class="pillar__body">I replace repetitive daily CSV exports and manual lookups with automated Python pipelines, Pathao API address validation, and live courier rating syncs.</p>
+          <span class="chip">Python · APIs · Automated ETL</span>
         </article>
 
         <article class="pillar">
           <span class="pillar__index" aria-hidden="true">03</span>
           <svg class="pillar__icon draw" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40"/><path d="M6 38l10-12 8 6 10-16 8 4"/><circle cx="42" cy="20" r="3"/></svg>
-          <h3 class="pillar__title">AI-Native Development</h3>
-          <p class="pillar__lead">Use AI as a lever.</p>
-          <p class="pillar__body">I put LLMs, RAG and agents into real workflows — and use AI-native development to accelerate exploration, scaffolding and debugging while keeping ownership of architecture and quality.</p>
-          <span class="chip">RAG · Agents · Evals</span>
+          <h3 class="pillar__title">E-Commerce &amp; CRM Ops</h3>
+          <p class="pillar__lead">Bridge ops and analytics.</p>
+          <p class="pillar__body">Grounded in marketplace floors at Daraz and fulfilment ops at DEEN Commerce, I align Sales, Creative, and Marketing around the same source of truth.</p>
+          <span class="chip">CRM · Fulfilment · Growth</span>
         </article>
       </div>
     </section>
@@ -452,7 +434,7 @@
               <p class="cert__meta"><span>Proof of work</span></p>
               <h3 class="cert__title">Shipped, not just certified</h3>
               <p class="cert__info">DEEN BI Intel · Global Economical Analytics · Thriving Skills · ICT4SD</p>
-              <details class="cert__more" open>
+              <details class="cert__more">
                 <summary>See the builds</summary>
                 <ul>
                   <li><span class="cert__course"><strong>DEEN BI Intel &amp; Ops Automation</strong> — daily sales/dispatch pipelines &amp; Pathao API sync</span></li>

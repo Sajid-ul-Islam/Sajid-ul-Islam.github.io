@@ -29,49 +29,48 @@ const fmt = (v) => (Number.isInteger(v) ? String(v) : String(+v.toFixed(1)));
 export const CASE_CHARTS = {
   drop: {
     kind: 'bars',
-    title: 'Weekly reporting hours',
-    unit: 'hrs/wk',
-    delta: '−40%',
-    x: ['S1', 'S2', 'S3', 'S4', 'S5'],
-    y: [10, 8.6, 7.4, 6.5, 6],
-    yMax: 12,
-    yTicks: [0, 4, 8, 12],
+    title: 'Campaign order volume supported',
+    unit: 'orders/mo',
+    delta: '1k–2k/mo',
+    x: ['Reg', 'M2', 'M3', 'M4', 'Peak'],
+    y: [1000, 1200, 1500, 1750, 2000],
+    yMax: 2400,
+    yTicks: [0, 1000, 2000],
     trend: true,
     summary:
-      'Column chart. Weekly reporting time falls across five sprints from 10 hours to 6 hours per week, a 40 per cent reduction.',
+      'Column chart. Automated daily sales and dispatch pipelines scale from 1,000 regular monthly orders to 2,000 campaign monthly orders.',
   },
   aging: {
-    kind: 'area',
-    title: 'Quality partners onboarded',
-    unit: 'partners/qtr',
-    delta: '+50%',
-    x: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7'],
-    y: [24, 26, 29, 31, 33, 35, 36],
-    yMax: 40,
-    yTicks: [0, 20, 40],
+    kind: 'network',
+    title: 'Pathao API sync pipeline',
+    unit: '',
+    delta: 'address · rating · CRM',
+    hubLabel: 'API',
+    nodes: ['ADDR', 'VALID', 'RATE', 'SYNC'],
     summary:
-      'Rising area chart. Quality partners onboarded per quarter climb from 24 to 36, a 50 per cent increase.',
+      'Diagram. Address normalization, validation, courier customer ratings, and workspace sync converge through the automated Pathao API pipeline.',
   },
   margin: {
     kind: 'area',
-    title: 'Repeat-purchase rate',
-    unit: '% repeat',
-    delta: '+15%',
-    x: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'],
-    y: [0, 2.5, 5, 7, 9, 11, 13, 15],
-    yMax: 18,
-    yTicks: [0, 6, 12, 18],
+    title: 'Daraz seller acquisition',
+    unit: 'sellers/mo',
+    delta: '12–15 → 25–30',
+    x: ['2020', 'Q2', 'Q3', 'Q4', '2021', '11.11', '12.12'],
+    y: [13, 15, 18, 22, 25, 28, 30],
+    yMax: 36,
+    yTicks: [0, 15, 30],
     summary:
-      'Rising area chart. The repeat-purchase rate climbs from 0 to 15 per cent over eight months.',
+      'Rising area chart. Daraz marketplace seller acquisition per agent per month grows from 12–15 to 25–30 across 2020–2021.',
   },
   network: {
     kind: 'network',
-    title: 'Surfaces on one core',
+    title: 'Public BI & app builds',
     unit: '',
-    delta: 'web · mobile · API',
-    nodes: ['WEB', 'MOBILE', 'API', 'DATA', 'AI'],
+    delta: 'BI · ML · mobile',
+    hubLabel: 'LIVE',
+    nodes: ['HF ML', 'BI VIZ', 'RN APP', 'ICT4SD'],
     summary:
-      'Diagram. Five surfaces — web, mobile, API, data and AI — all converge on the single DEEN Commerce core.',
+      'Diagram. Publicly shipped analytics and product builds: Global Economical Analytics on Hugging Face, Streamlit BI demos, Thriving Skills React Native app, and ICT4SD research.',
   },
 };
 
@@ -173,7 +172,7 @@ function networkMarkup(spec, b) {
   });
   parts.push(
     `<circle class="mc-hub" cx="${hubX}" cy="${hubY.toFixed(1)}" r="11"/>`,
-    `<text class="mc-delta" x="${hubX + 17}" y="${(hubY + 4).toFixed(1)}">DEEN</text>`,
+    `<text class="mc-delta" x="${hubX + 17}" y="${(hubY + 4).toFixed(1)}">${spec.hubLabel || 'CORE'}</text>`,
   );
   return { body: parts.join(''), points: [] };
 }
